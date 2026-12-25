@@ -1,35 +1,66 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf5ee"><title>Neselim Teslimat</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#42232d;background:#faf5ee;font:16px/1.5 system-ui,sans-serif}main{width:min(100%,500px);margin:clamp(0px,6vh,60px) auto;padding:18px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:20px}header b{font:italic bold clamp(20px,5.8vw,28px) Georgia;letter-spacing:-1.6px}i,a{color:#a32f50}a{white-space:nowrap;font-size:13px;font-weight:650}article{border:1px solid #ecded6;background:white;border-radius:26px;box-shadow:0 12px 40px #55203309;padding:clamp(16px,5vw,25px)}h1{font:normal 32px Georgia;letter-spacing:-1px;margin:0 0 8px}p,small{font-size:14px;color:#755e63;margin:0}label{display:block;font-weight:650;margin:20px 0 7px;font-size:14px}button,input{font:inherit;color:inherit;background:white;border:1px solid #dfcfce;border-radius:13px;padding:12px;min-width:0;width:100%}button,summary{cursor:pointer;font-weight:650}button:active{transform:scale(.98)}button:disabled{opacity:.52;cursor:default}input:focus{outline:2px solid #b6385c}.field{position:relative}.field span{position:absolute;right:17px;top:17px;color:#8c6971}#km{font-size:25px;padding:10px 56px 10px 15px}.field+small{display:block;color:#a52a44}.bill{overflow:hidden;position:relative;background:#69213c;color:#fff4ea;padding:21px 16px;border-radius:18px;margin:19px 0 14px;isolation:isolate}.bill svg{position:absolute;width:37%;right:0;bottom:0;z-index:-1}.bill span{font-size:14px}.bill output{display:block;font: bold clamp(32px,8vw,42px) Georgia;letter-spacing:-1px;margin:6px 0}.bill small{color:#ffd7de;font-size:13px}#copy{background:#972949;color:white;border:0;padding:15px}textarea{width:100%;margin-top:9px;font:inherit;border:1px solid #dfcfce;border-radius:12px;padding:10px}details{margin-top:18px;padding-top:14px;border-top:1px solid #eee1dd;font-size:14px}summary{color:#7b3348}.row label{min-width:0;flex:1}details input{font-size:16px;margin:5px 0}footer{font-size:13px;text-align:center;color:#795f66;margin:13px 0}#status{display:block;text-align:center}#status:not(:empty){margin-top:8px}
-</style></head>
+[hidden]{display:none!important}details{margin:0 0 16px;padding:12px 15px;border:1px solid #e6d6ce;background:#fff;border-radius:16px}summary{font-size:15px}#summary{display:block;font-weight:400;font-size:13px;margin:3px 0 0 18px}#settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}#settings label{margin:8px 0 0;font-size:13px}#settings h3,#settings p,#settings button{grid-column:1/-1;margin:7px 0 0}#settings button[type=submit]{background:#69213c;color:white}select{font:inherit;width:100%;padding:11px 6px;border-radius:10px;background:white;color:inherit;border:1px solid #dfcfce}#across{width:22px;height:22px;accent-color:#922448;margin:0}#routes{padding:10px 12px;background:#faf5ee;border-radius:13px}#routes label{margin:5px 0}#routes input{padding:9px}#breakdown{margin:-5px 0 12px;font-size:13px}#notice{display:block;margin:4px 0}#basis{display:block;max-width:65%}</style></head>
 <body><main><header><b>Neselim <i>Teslimat</i></b><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving" target="_blank" rel="noopener">Google Haritalar ↗</a></header>
-<article><h1>Teslimat ücreti</h1><p>Google Haritalar’da gördüğün tek yön mesafesini yaz. Dönüşü eklemene gerek yok.</p>
+<details id="panel"><summary>⚙ Teslimat ayarları<span id="summary"></span></summary><form id="settings"><label>Km başına (TL)<input id="p0" inputmode="decimal" required></label><label>Minimum (TL)<input id="p1" inputmode="decimal" required></label><label>Açılış (TL)<input id="p2" inputmode="decimal" required></label><label>Yuvarlama (TL)<input id="p3" inputmode="decimal" required></label><h3>Tek yön geçişleri · TL</h3><label>15 Temmuz / FSM<input id="p4" inputmode="decimal" required></label><label>Yavuz Sultan Selim<input id="p5" inputmode="decimal" required></label><label>Avrasya gündüz<input id="p6" inputmode="decimal" required></label><label>Avrasya gece<input id="p7" inputmode="decimal" required></label><h3>Karşıya teslimat</h3><label>Otoyol toplamı (TL)<input id="p8" inputmode="decimal" required></label><p>Otoyol tutarı gidiş ve dönüş toplamıdır. Sadece karşıya teslimatta otomatik eklenir. Geçişler, teslimat bedeli yuvarlandıktan sonra eklenir.</p><button type="submit">Ayarları kaydet</button><button type="button" id="reset">Başlangıç değerlerini getir</button></form></details><small id="notice" role="status"></small><article><h1>Teslimat ücreti</h1><p>Google Haritalar’da gördüğün tek yön mesafesini yaz. Dönüşü eklemene gerek yok.</p>
 <p id="offline" style="color:#982945">Hesaplama başlamadıysa bu sayfayı Safari veya Chrome’da açın.</p><label for="km">Mesafe</label><div class="field"><input id="km" inputmode="decimal" autocomplete="off" placeholder="Örn. 12,5" maxlength="9" enterkeyhint="done"><span>km</span></div><small id="error" role="alert"></small>
+<label class="row" style="margin:15px 0">Karşıya teslimat<input type="checkbox" id="across"></label>
+<div id="routes" hidden><label>Gidiş<select id="out"></select></label><label>Dönüş<select id="back"></select></label><label>Otoyol toplamı (TL)<input id="road" inputmode="decimal" value="0"></label><small>Köprü ve tünel hariç, iki yönün otoyol ücretini gir.</small></div>
 <button id="calc" type="button" style="margin-top:10px;background:#69213c;color:white;border:0">Hesapla</button><div class="bill"><svg viewBox="0 0 190 162" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="112" cy="104" r="79" fill="#822c49"/><path d="M6 138Q35 117 57 133T145 135T202 129" stroke="#ef9aa2" stroke-dasharray="4 6" stroke-width="2"/><g stroke="#ffedd9" stroke-width="2.8" stroke-linejoin="round"><path d="M39 75h85v49H39z" fill="#e58a97"/><path d="M124 90h23l19 19v15h-42z" fill="#ffceb8"/><path d="M133 96h12l11 12h-23z" fill="#66203a"/><circle cx="60" cy="125" r="10" fill="#491a30"/><circle cx="144" cy="125" r="10" fill="#491a30"/><path d="M55 75V52h54v23M65 52V34h34v18" fill="#ffcab3"/><path d="M55 55q6 12 13 0 7 12 14 0 7 12 14 0 7 12 13 0M82 34V23M20 88h13M10 98h20M23 108h10M135 43v14m-7-7h14M42 25v10m-5-5h10"/><path d="M82 23q-6-4 0-12 6 8 0 12" fill="#ffd488"/></g><path fill="#fff1df" d="M81 111l-11-11c-8-10 6-16 11-8 6-8 20-2 12 8z"/></svg><span>Müşteri fiyatı</span><output id="result" for="km" aria-live="polite">— TL</output><small id="basis"></small></div>
-<button id="copy" disabled>Mesajı kopyala</button><small id="status" role="status"></small><textarea hidden readonly id="message" rows="4" aria-label="Müşteri mesajı"></textarea>
-<details><summary id="summary"></summary><form id="settings"><div class="row"><label>Kilometre (TL)<input id="rate" inputmode="decimal" required></label><label>En az (TL)<input id="min" inputmode="decimal" required></label></div><p>Fiyat en yakın üst 25 TL’ye yuvarlanır.</p><button style="margin-top:10px">Tarifeyi kaydet</button></form></details>
-</article><footer>Köprü, tünel ve otoyol ücretleri dahil değildir.</footer></main>
+<p id="breakdown"></p><button id="copy" disabled>Mesajı kopyala</button><small id="status" role="status"></small><textarea hidden readonly id="message" rows="4" aria-label="Müşteri mesajı"></textarea>
+
+</article><footer>2026 otomobil tarifesi · Geçiş ücretleri ayarlardan güncellenebilir.</footer></main>
 <script>
 (function(){
 const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2}),storeKey='neselim.simple.1'
 function parse(s){s=s.trim().replace(/\s*km$/i,'').replace(',','.');return /^[0-9]{1,5}([.][0-9]{1,2})?$/.test(s)?Number(s):NaN}
-function quote(k,r,m){return Math.ceil(Math.max(Math.round(k*100)*Math.round(r*100),Math.round(m*100)*100)/250000)*25}
-let rate=35,min=200
-try{let [r,m]=JSON.parse(localStorage.getItem(storeKey));if(r>0&&m>=0&&Number.isFinite(r+m)){rate=r;min=m}}catch(err){}
+const defaults=[35,200,0,25,59,95,280,140,0],key='neselim.delivery.v2',names=['15 Temmuz / FSM','Yavuz Sultan Selim','Avrasya gündüz','Avrasya gece']
+let rates=defaults.slice()
+function valid(a){return Array.isArray(a)&&a.length===9&&a.every(v=>Number.isFinite(v)&&v>=0&&v<100000)&&a[0]>0&&a[3]>0}
+try{const saved=JSON.parse(localStorage.getItem(key)),old=JSON.parse(localStorage.getItem(storeKey));if(valid(saved))rates=saved;else if(Array.isArray(old)&&valid(old.concat(defaults.slice(2))))rates=old.concat(defaults.slice(2))}catch(e){}
+function fill(a){a.forEach((v,i)=>el('p'+i).value=String(v).replace('.',','))}
+function refresh(){
+for(const dir of ['out','back']){
+let sel=el(dir),v=sel.value
+sel.innerHTML=(dir==='back'?'<option value="same">Gidişle aynı</option>':'')+names.map((n,i)=>'<option value="'+(i+4)+'">'+n+' · '+fmt(rates[i+4])+' TL</option>').join('')+'<option value="none">Geçiş yok</option>'
+sel.value=v||(dir==='back'?'same':'4')
+}
+el('road').value=String(rates[8]).replace('.',',')
+el('summary').textContent=fmt(rates[0])+' TL/km · En az '+fmt(rates[1])+' TL'
+}
+const cents=n=>Math.round(n*100)
 function render(){
-let k=parse(el('km').value),ok=k>0&&k<=999,price=ok?quote(k,rate,min):0
-el('error').textContent=!ok&&el('km').value.trim()?'0 ile 999 km arasında geçerli bir mesafe gir.':''
+let k=parse(el('km').value),across=el('across').checked
+el('routes').hidden=!across
+let road=across?parse(el('road').value.trim()||'0'):0
+let ok=k>0&&k<=999&&road>=0
+let out=rates[el('out').value]||0,back=el('back').value==='same'?out:rates[el('back').value]||0
+let toll=across?cents(out)+cents(back):0
+let [rate,min,start,step]=rates.map(cents)
+let base=Math.ceil(Math.max(cents(k)*rate+start*100,min*100)/(step*100))*step
+let price=(base+toll+cents(road))/100
+el('error').textContent=!(road>=0)?'Otoyol ücretini kontrol et.':!ok&&el('km').value.trim()?'Geçerli mesafe gir.':''
 el('result').textContent=(ok?fmt(price):'—')+' TL'
-el('basis').textContent=ok?(k*rate<min?'Minimum ücret':fmt(k)+' km × '+fmt(rate)+' TL'):'Mesafeyi girince görünür'
+el('basis').textContent=ok?fmt(k)+' km · '+(across?'Karşı yaka':'Aynı yaka'):'Mesafeyi girince görünür'
+el('breakdown').textContent=across?(ok?'Teslimat '+fmt(base/100)+' TL · ':'')+'Geçiş '+fmt(toll/100)+' TL · Otoyol '+(road>=0?fmt(road):'—')+' TL':''
 el('copy').disabled=!ok;el('message').hidden=true;el('status').textContent=''
 el('message').value=ok?'Merhaba 🌸 Belirttiğiniz adrese araçla pasta teslimat ücretimiz '+fmt(price)+' TL’dir. NeSelim Butik Pasta':''
-el('summary').textContent='Tarife · '+fmt(rate)+' TL/km · En az '+fmt(min)+' TL'
+}
+fill(rates);refresh()
+for(let id of ['across','out','back','road']){el(id).onchange=render;el(id).oninput=render}
+el('reset').onclick=()=>fill(defaults)
+el('settings').onsubmit=e=>{
+e.preventDefault()
+let a=defaults.map((_,i)=>parse(el('p'+i).value))
+if(!valid(a))return alert('Km ücreti ve yuvarlama sıfırdan büyük olmalı. Diğer tutarları da kontrol et.')
+rates=a;refresh();render()
+try{localStorage.setItem(key,JSON.stringify(a));el('notice').textContent='Ayarlar bu cihazda kaydedildi.'}catch(err){el('notice').textContent='Ayarlar yalnızca bu oturumda geçerli.'}
+el('panel').open=false
 }
 el('km').oninput=render;el('km').onchange=render;el('km').onkeyup=render
 el('km').onkeydown=e=>{if(e.key==='Enter'){el('km').blur();render()}}
 el('calc').onclick=()=>{el('km').blur();render();if(!el('km').value.trim())el('error').textContent='Mesafeyi yazın.'}
-el('rate').value=String(rate).replace('.',',');el('min').value=String(min).replace('.',',')
-el('settings').onsubmit=e=>{e.preventDefault();let r=parse(el('rate').value),m=parse(el('min').value);if(!(r>0&&m>=0))return alert('Geçerli tarife tutarları gir.');rate=r;min=m;render();try{localStorage.setItem(storeKey,JSON.stringify([r,m]))}catch(err){el('status').textContent='Tarife yalnızca bu oturumda geçerli.'}document.querySelector('details').open=false}
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('message').value);el('status').textContent='Mesaj kopyalandı.'}catch(err){el('message').hidden=false;el('message').select();el('status').textContent='Seçili mesajı kopyala.'}}
 render();el('offline').hidden=true
 })();
