@@ -45,7 +45,15 @@ el('result').textContent=(ok?fmt(price):'—')+' TL'
 el('basis').textContent=ok?fmt(k)+' km · '+(across?'Karşı yaka':'Aynı yaka'):'Mesafeyi girince görünür'
 el('breakdown').textContent=across?(ok?'Teslimat '+fmt(base/100)+' TL · ':'')+'Geçiş '+fmt(toll/100)+' TL · Otoyol '+(road>=0?fmt(road):'—')+' TL':''
 el('copy').disabled=!ok;el('message').hidden=true;el('status').textContent=''
-el('message').value=ok?'Merhaba 🌸 Belirttiğiniz adrese araçla pasta teslimat ücretimiz '+fmt(price)+' TL’dir. NeSelim Butik Pasta':''
+const fees=[]
+if(across){
+const legs=[el('out').value,el('back').value==='same'?el('out').value:el('back').value]
+if(legs.some(i=>(i==='4'||i==='5')&&rates[i]>0))fees.push('köprü')
+if(legs.some(i=>(i==='6'||i==='7')&&rates[i]>0))fees.push('tünel')
+if(road>0)fees.push('otoyol')
+}
+const included=fees.length?' Bu fiyata '+(fees.length===3?'köprü, tünel ve otoyol':fees.join(' ve '))+' geçiş ücretleri dahildir.':''
+el('message').value=ok?'Merhaba 🌸 Belirttiğiniz adrese araçla pasta teslimat ücretimiz '+fmt(price)+' TL’dir.'+included+' NeSelim Butik Pasta':''
 }
 fill(rates);refresh()
 for(let id of ['across','out','back','road']){el(id).onchange=render;el(id).oninput=render}
